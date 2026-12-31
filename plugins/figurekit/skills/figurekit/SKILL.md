@@ -22,17 +22,20 @@ saves them into the project beside the text they explain.
    use a generated scene where the reader needs the concept.
 3. **Extract the central idea** of each anchor: one claim the reader must understand,
    not a summary of the words.
-4. **Make the abstraction visible**: a physical action, a simple scene, or a
-   relationship between at most three characters or objects. "Idempotent retries"
-   becomes a clerk turning away a duplicate parcel, not a flowchart.
+4. **Find one sharp image for it**: a single thing the reader sees and gets before
+   reading a word. Build it from one ordinary object or person, plus one thing about it
+   that should not be so: wrong scale, wrong weight, wrong place, wrong user. "Data is
+   worth more than money" becomes a merchant's scales where a phone outweighs the gold.
+   "Idempotent retries" becomes a clerk turning away a duplicate parcel. Test it: if the
+   brief needs "and" to join two ideas, cut one; if it would suit any other article,
+   start again. Use at most three characters or objects unless the crowd is the idea.
 5. **Choose one style.** Call `list_styles` and treat its descriptions as canonical.
    If the user named a style, match the loose name against ids, names, and
    descriptions. Otherwise pick from the document's purpose, audience, and emotional
    register, using `references/style-routing.md` for close calls. Ask only when two
    choices would create materially different editorial voices and the context does
    not decide it; when asking, mention that samples of every style are at
-   https://claude.ai/code/artifact/198749d0-964d-4491-b8b8-1ea15fdbcfa6 (images
-   cannot render in a terminal). Use one style per article, story, or book sequence.
+   https://figurekit.dev/#styles (images cannot render in a terminal). Use one style per article, story, or book sequence.
 6. **Generate, one anchor at a time.** Call `generate_visual` with:
    - `brief`: one or two sentences naming the subject, its visible action, the
      setting, and the focal point. Ask for no readable text when the image must work
@@ -42,6 +45,12 @@ saves them into the project beside the text they explain.
      migration plan"
    - `aspect_ratio`: `16:9` (default) for section anchors and heroes, `1:1` for a
      small inline concept mark or a grid card, `9:16` or `3:4` only for a portrait slot
+   - `series_from`: only if the tool's input schema lists it. When a story, series or
+     document needs matching pictures, pass the `generation_id` of the first one you kept.
+     The new picture keeps its characters, palette and light. Describe recurring characters
+     the same way in every brief. Always continue from the first picture, not the latest.
+   - `quality`: only if the schema lists it. Leave it at `standard`. Use `premium` when the
+     user asks for the best quality, and tell them it uses 3 credits.
    - `output_path`: only if the tool's input schema lists it (local server), as
      `assets/visuals/<kebab-case-idea>.png`
 
@@ -85,6 +94,7 @@ saves them into the project beside the text they explain.
      more needs fewer visuals, not bigger HTML.
 8. **Handle errors by category.** A failed call returns an `error` category:
    - `rate_limited`: wait `retry_after_seconds` (or 60 seconds), retry that anchor once.
+   - `series_not_found`: the earlier picture expired. Generate without `series_from`.
    - `credits_exhausted` or `capacity_exhausted`: stop generating and tell the user.
    - `generation_failed` or anything else: insert nothing for that anchor, continue
      with the rest, and tell the user which anchor failed and at which stage

@@ -16,6 +16,16 @@ when several styles appear suitable.
 | Short stories, picture books, gently satirical everyday narrative | `storybook-ink` | `soft-signal` for adult reflective work |
 | Children's stories, family, play, early learning, personal warmth | `naive-crayon` | `soft-clay` for a more finished look |
 | Friendly explainers, children's publishing, food, lifestyle, covers | `soft-clay` | `storybook-ink` for sequential scenes |
+| Retail, product launches, pricing, food brands, loud covers | `oversized-pop` | `soft-clay` for a gentler tone |
+| Fashion, beauty, hospitality, lifestyle features, interviews, trends | `flash-editorial` | `oversized-pop` when one object is the story |
+| Finance, strategy, annual reports, policy, research summaries | `swiss-form` | `minimal-noir` for a darker, more tense reading |
+| Psychology, attention, technology criticism, power, risk | `signal-red` | `paper-riot` for more colour and noise |
+| Health, engineering, hardware, manufacturing, audits, what is inside | `x-ray` | `living-diagram` when parts need to be told apart |
+| Climate, energy, logistics, agriculture, property, scale | `aerial-atlas` | `woodblock` for nature without industry |
+| History, law, ethics, leadership, money, long essays with gravity | `old-master` | `swiss-form` for a modern register |
+| Software platforms, games, developer documentation, busy operations | `iso-pixel` | `living-diagram` for a physical process |
+| Travel, nature, weather, sport, philosophy, patience, change | `woodblock` | `soft-signal` for an intimate subject |
+| Community, heritage, wellbeing, charity, education, family history | `thread-craft` | `naive-crayon` for a child's voice |
 
 ## Integrity
 

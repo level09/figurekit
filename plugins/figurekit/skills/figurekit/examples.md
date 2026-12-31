@@ -13,6 +13,10 @@ Document: implementation plan for durable background jobs.
 
 ## Good briefs
 
+- "By candlelight a merchant in black weighs one glowing smartphone against a heap of gold
+  coins on brass scales, and the phone is heavier": one object, one wrong weight.
+- "A rowing boat full of executives in suits all pointing different ways, while one
+  exhausted small rower at the back does all the rowing": the argument is the picture.
 - "A request waits in a queue, a worker picks it up, hands it to a provider, and
   carries the result back" — one journey, visible hand-offs.
 - "A payment is attempted twice by mistake but only charged once because the second

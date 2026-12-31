@@ -10,7 +10,7 @@ credentials, customer data, or deployment configuration.
 ## Connect
 
 FigureKit is a remote MCP connector at `https://mcp.figurekit.dev/mcp`. Add that
-URL in your client and approve it in the browser with your FigureKit connect
+URL in your client and approve it in the browser with your email or a connect
 code. There is no key to store and nothing to put in a configuration file.
 
 - Claude Code: `claude mcp add --scope user --transport http figurekit https://mcp.figurekit.dev/mcp`, then run `/mcp` to approve.
@@ -18,7 +18,8 @@ code. There is no key to store and nothing to put in a configuration file.
 - ChatGPT: Settings, Connectors, developer mode, add the same URL.
 - Codex and other MCP clients: add the URL as a streamable HTTP server.
 
-The beta is invite only. Ask for a connect code if you do not have one.
+A new account starts with 10 free images. See all twenty styles at
+https://figurekit.dev/#styles
 
 ## Claude Code plugin
 
